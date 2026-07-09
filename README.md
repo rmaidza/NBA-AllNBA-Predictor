@@ -2,8 +2,7 @@
 
 Predicting the 2025 All-NBA Team selections from end-of-season player statistics, using 15 seasons of historical data and a neural network classifier.
 
-![2025 Predictions](results/2025_predictions.png)
-
+![2025 All NBA Predictions](results/2025_predictions.png)
 ## Problem & Motivation
 
 Each year, a panel of 100 sports media members votes on the 15 players who make the All-NBA First, Second, and Third Teams. The selection is influenced by real statistical performance, but also by narrative, team success, and media perception, making it a genuinely interesting classification problem: Can a model trained purely on box-score statistics approximate a selection process that's partly subjective?
@@ -44,6 +43,8 @@ Two classifiers were built and compared — [`models/ann_model.py`](models/ann_m
 ## Results
 
 Using the trained ANN on 2025 season stats (with a post-hoc filter for the NBA's new 65-game minimum eligibility rule), the model correctly identified 12 of the 15 eventual All-NBA selections, and ranked the top MVP candidates with the highest selection probabilities — a strong signal that the model is picking up on the right statistical patterns, even where it disagrees with the human panel.
+
+![2025 Predictions](results/2025_predictions.png)
 
 ## Tech Stack
 
