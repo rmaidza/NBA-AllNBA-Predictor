@@ -2,7 +2,7 @@
 
 Predicting the 2025 All-NBA Team selections from end-of-season player statistics, using 15 seasons of historical data and a neural network classifier.
 
-![2025 All NBA Predictions](results/2025_predictions.png)
+![2025 All NBA Predictions](results/NBA_Picture.png)
 ## Problem & Motivation
 
 Each year, a panel of 100 sports media members votes on the 15 players who make the All-NBA First, Second, and Third Teams. The selection is influenced by real statistical performance, but also by narrative, team success, and media perception, making it a genuinely interesting classification problem: Can a model trained purely on box-score statistics approximate a selection process that's partly subjective?
