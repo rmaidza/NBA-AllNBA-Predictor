@@ -2,7 +2,7 @@
 
 Predicting the 2025 All-NBA Team selections from end-of-season player statistics, using 15 seasons of historical data and a neural network classifier.
 
-![2025 All NBA Predictions](results/NBA_Picture.png)
+![2025 All NBA Predictions](Results/NBA_Picture.png)
 ## Problem & Motivation
 
 Each year, a panel of 100 sports media members votes on the 15 players who make the All-NBA First, Second, and Third Teams. The selection is influenced by real statistical performance, but also by narrative, team success, and media perception, making it a genuinely interesting classification problem: Can a model trained purely on box-score statistics approximate a selection process that's partly subjective?
@@ -15,7 +15,7 @@ Each year, a panel of 100 sports media members votes on the 15 players who make 
 
 ## Preprocessing (R)
 
-Handled in [`preprocessing/preprocess.R`](preprocessing/preprocess.R):
+Handled in [`Preprocessing/preprocess.R`](Preprocessing/preprocess.R):
 
 - Null handling (missing shooting percentages set to 0 for players with zero attempts)
 - De-duplication of players who were traded mid-season, keeping their combined season row
@@ -26,7 +26,7 @@ Handled in [`preprocessing/preprocess.R`](preprocessing/preprocess.R):
 
 ## Modeling
 
-Two classifiers were built and compared — [`models/ann_model.py`](models/ann_model.py) and [`models/random_forest_model.py`](models/random_forest_model.py):
+Two classifiers were built and compared — [`Models/ann_model.py`](Models/ann_model.py) and [`Models/random_forest_model.py`](Models/random_forest_model.py):
 
 | | Artificial Neural Network | Random Forest |
 |---|---|---|
@@ -38,13 +38,13 @@ Two classifiers were built and compared — [`models/ann_model.py`](models/ann_m
 
 **Why the ANN was chosen over the Random Forest despite a lower F1 score:** All-NBA selection is partly opinion-based, so the cost of missing a real All-NBA player (false negative) is worse than flagging a few extra candidates (false positive). The Random Forest had a better overall F1, but its errors were concentrated in false negatives. It under-rated stars like Nikola Jokić, giving an MVP-caliber season only a 0.68 probability. The ANN caught far more true All-NBA players at the cost of a few more false positives, which fits the actual goal better than optimizing F1 alone would suggest.
 
-![ANN Confusion Matrix](results/confusion_matrix_ann.png)
+![ANN Confusion Matrix](Results/confusion_matrix_ann.png)
 
 ## Results
 
 Using the trained ANN on 2025 season stats (with a post-hoc filter for the NBA's new 65-game minimum eligibility rule), the model correctly identified 12 of the 15 eventual All-NBA selections, and ranked the top MVP candidates with the highest selection probabilities — a strong signal that the model is picking up on the right statistical patterns, even where it disagrees with the human panel.
 
-![2025 Predictions](results/2025_predictions.png)
+![2025 Predictions](Results/2025_predictions.png)
 
 ## Tech Stack
 
